@@ -1,0 +1,32 @@
+{
+  "name": "mochinode",
+  "version": "0.1.0",
+  "kind": "native-module",
+  "abi": "MB_ABI",
+  "entrySymbol": "mbjs_init_module",
+  "inlineC": {
+    "includeDir": "./include",
+    "headers": [
+      "mochinode.h",
+      "mochinode_abi.h"
+    ]
+  },
+  "targets": {
+    "windows-x86_64": {
+      "core": "./lib/mochinode_x86_64.dll"
+    }
+  },
+  "sources": [
+    "src/mochinode.c"
+  ],
+  "exports": [
+    "load",
+    "unload",
+    "resolve",
+    "callVoid",
+    "callInt",
+    "callStr"
+  ],
+  "requires_native": [],
+  "abi_version": "MBC1"
+}
